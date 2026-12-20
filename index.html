@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Крема — кав’ярня</title>
+<meta name="claude:search" content="Односторінковий сайт невеликої кав’ярні «Крема» українською мовою. Можна переглянути меню за категоріями, дізнатися години роботи, побачити, чи зараз відчинено, і знайти адресу. Угорі — адреса та телефон, ще є блок відгуків гостей. Угорі — ілюстрація чашки кави з парою. Тепла кавова палітра, еспресо та карамель. При відкритті сторінки падають кавові зерна. Меню схоже на дошку з крапковими лініями до цін.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EBDCC8; --ink:#2B1810; --muted:#6E5443; --line:#CDB79C; --accent:#A8561B; --on-accent:#FFF4E6;
+  --display:"Unbounded","Arial Black",sans-serif; --body:"Onest","Segoe UI",Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1C100A;--ink:#F3E6D4;--muted:#B49A82;--line:#3E2A1E;--accent:#E0963F;--on-accent:#1C100A;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1C100A;--ink:#F3E6D4;--muted:#B49A82;--line:#3E2A1E;--accent:#E0963F;--on-accent:#1C100A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(ellipse at 85% -5%,color-mix(in srgb,var(--accent) 28%,transparent),transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;font-weight:500}
+header nav{display:flex;gap:1.5rem}
+header a{text-decoration:none}
+header a:hover{text-decoration:underline;text-underline-offset:4px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.05rem}
+
+.hero{padding:clamp(2rem,8vw,6rem) 0 clamp(3rem,8vw,6rem)}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,9.5vw,6.5rem);line-height:1;letter-spacing:-.03em;margin:0;overflow-wrap:break-word}
+.hero-row{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:flex-end;justify-content:space-between;margin-top:2rem;border-top:2px solid var(--ink);padding-top:1.25rem}
+.hero p{margin:0;font-size:clamp(1.15rem,2.4vw,1.5rem);max-width:24rem;line-height:1.35}
+.status{display:inline-flex;align-items:center;gap:.6rem;font-weight:500;margin-bottom:1rem}
+.dot{width:.75rem;height:.75rem;border-radius:50%;background:var(--muted)}
+.status.open .dot{background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 30%,transparent)}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;padding:.9rem 1.6rem;border-radius:999px}
+.btn:hover{filter:brightness(1.06)}
+
+section{padding:clamp(2.5rem,6vw,4.5rem) 0;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em;margin:0 0 1.5rem;line-height:1.15}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.tabs button{font:inherit;font-weight:500;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:999px;padding:.5rem 1.1rem;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.menu{list-style:none;margin:0;padding:0;max-width:44rem}
+.menu li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:.75rem;padding:.7rem 0}
+.menu .n{font-weight:600}
+.menu .lead{border-bottom:2px dotted var(--line);transform:translateY(-.3em)}
+.menu .p{font-weight:600;font-variant-numeric:tabular-nums}
+.menu .d{grid-column:1/-1;margin:-.35rem 0 0;color:var(--muted);font-size:.95rem}
+
+.two{display:grid;gap:2.5rem;grid-template-columns:1fr}
+@media(min-width:760px){.two{grid-template-columns:1.1fr 1fr}}
+.two p{margin:0 0 1rem;max-width:34rem}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:.65rem 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours tr.today td{color:var(--accent)}
+address{font-style:normal;margin-top:1.5rem;line-height:1.7}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.hero h1{cursor:pointer}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1.5rem;padding:.75rem 0;font-size:.95rem;border-bottom:1px solid var(--line)}
+.topbar a{font-weight:600;text-decoration:none;color:var(--accent)}
+.topbar a:hover{text-decoration:underline}
+.reviews{display:grid;gap:2rem;grid-template-columns:1fr}
+@media(min-width:760px){.reviews{grid-template-columns:repeat(3,1fr)}}
+.rev{margin:0;border-left:3px solid var(--accent);padding-left:1.1rem}
+.rev .stars{color:var(--accent);letter-spacing:.15em;font-size:1.1rem}
+.rev p{margin:.4rem 0 .8rem}
+.rev footer{padding:0;border:0;color:var(--ink);font-weight:600;font-size:.95rem}
+header nav{flex-wrap:wrap;gap:.25rem 1.25rem}
+.cup{display:flex;justify-content:center;margin-bottom:clamp(1rem,3vw,2rem)}
+.cup svg{width:min(70vw,270px);height:auto;overflow:visible}
+.steam path{transform-box:fill-box;animation:steam 3.4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.9s}
+.steam path:nth-child(3){animation-delay:1.8s}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}50%{opacity:.75}100%{opacity:0;transform:translateY(-16px)}}
+.btn{box-shadow:0 8px 20px -8px var(--accent);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.menu{background:color-mix(in srgb,var(--ink) 6%,transparent);padding:.6rem 1.5rem;border-radius:1.25rem}
+.menu li{border-bottom:1px solid var(--line)}
+.menu li:last-child{border-bottom:0}
+.hero-row{border-top-color:var(--accent)}
+.bean{position:fixed;top:-60px;width:24px;height:36px;border-radius:50%;background:radial-gradient(ellipse at 35% 30%,#8a5a3a,#4a2a18 70%);box-shadow:inset -3px -4px 6px rgba(0,0,0,.35);pointer-events:none;z-index:50;animation:fall linear forwards}
+.bean::after{content:"";position:absolute;left:44%;top:8%;width:4px;height:84%;border-radius:50%;background:#1d0f08;transform:rotate(10deg)}
+@keyframes fall{from{transform:translateY(0) rotate(0deg) scale(var(--s,1))}to{transform:translateY(115vh) rotate(var(--r,360deg)) scale(var(--s,1))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bean{display:none}.steam path{animation:none;opacity:.6}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span>📍 Де ми: вул. Центральна, 12</span>
+    <span>📞 <a href="tel:+380000000000">+38 000 000 00 00</a></span>
+  </div>
+  <header>
+    <span class="logo">☕ Крема</span>
+    <nav aria-label="Основна навігація"><a href="#menu">Меню</a><a href="#pro-nas">Про нас</a><a href="#vidhuky">Відгуки</a><a href="#kontakty">Контакти</a></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="cup">
+<svg viewBox="0 0 240 220" role="img" aria-label="Чашка кави з серцем із молочної піни" xmlns="http://www.w3.org/2000/svg">
+<circle cx="120" cy="118" r="100" fill="var(--accent)" opacity=".2"/>
+<g class="steam" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round">
+<path d="M104 74c-11-13 11-21 0-36"/><path d="M120 70c-11-13 11-21 0-38"/><path d="M136 74c-11-13 11-21 0-36"/>
+</g>
+<ellipse cx="120" cy="196" rx="96" ry="14" fill="#000" opacity=".18"/>
+<ellipse cx="120" cy="186" rx="94" ry="16" fill="#FBF2E4" stroke="#D9C3A5" stroke-width="2"/>
+<ellipse cx="120" cy="184" rx="60" ry="9" fill="#EAD7BC"/>
+<path d="M186 112c30-4 36 30 6 44" fill="none" stroke="#FBF2E4" stroke-width="11" stroke-linecap="round"/>
+<path d="M52 100h136v10c0 44-30 76-68 76s-68-32-68-76z" fill="#FBF2E4"/>
+<path d="M60 112c2 30 16 52 38 62" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+<path d="M160 130c-4 20-14 36-30 46 24-4 44-26 46-56z" fill="#D9C3A5" opacity=".45"/>
+<ellipse cx="120" cy="100" rx="70" ry="15" fill="#FBF2E4" stroke="#D9C3A5" stroke-width="2"/>
+<ellipse cx="120" cy="101" rx="62" ry="11" fill="#5A3320"/>
+<ellipse cx="120" cy="101" rx="44" ry="7.5" fill="#7A4A2C"/>
+<path transform="translate(120 101) scale(.9 .5)" d="M0 14C-24-2-26-20-13-22C-5-23 0-17 0-12C0-17 5-23 13-22C26-20 24-2 0 14Z" fill="#F3E2C8"/>
+<g fill="#4A2A18"><ellipse cx="28" cy="190" rx="9" ry="6" transform="rotate(-25 28 190)"/><ellipse cx="214" cy="192" rx="9" ry="6" transform="rotate(20 214 192)"/><ellipse cx="196" cy="204" rx="8" ry="5.5" transform="rotate(-10 196 204)"/></g>
+<g stroke="#1D0F08" stroke-width="1.5" stroke-linecap="round"><path d="M20 192q8-5 16-4"/><path d="M206 189q8 1 16 6"/><path d="M189 205q7-3 14-1"/></g>
+</svg>
+</div>
+<h1>Смачна кава<br>щодня</h1>
+      <div class="hero-row">
+        <div>
+          <div class="status" id="status"><span class="dot"></span><span id="statusText">Перевіряємо години…</span></div>
+          <p>Свіжообсмажені зерна, м’яка крема й тихий куточок біля вікна.</p>
+        </div>
+        <a class="btn" href="#menu">Переглянути меню</a>
+      </div>
+    </div>
+
+    <section id="menu">
+      <h2>Меню</h2>
+      <div class="tabs" role="tablist" aria-label="Категорії меню"></div>
+      <ul class="menu" id="menuList"></ul>
+    </section>
+
+    <section id="pro-nas">
+      <div class="two">
+        <div>
+          <h2>Про нас</h2>
+          <p>Ми обсмажуємо зерно невеликими партіями щотижня, тому кава в чашці завжди свіжа.</p>
+          <p>Еспресо готуємо на сумішi з Бразилії та Ефіопії, а для фільтра щомісяця беремо нове зерно від малих ферм.</p>
+          <p>Приходьте з ноутбуком, книжкою або просто за тишею. Із собакою теж можна.</p>
+        </div>
+        <div>
+          <h2>Години роботи</h2>
+          <table class="hours" id="hours"></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="vidhuky">
+      <h2>Відгуки гостей</h2>
+      <div class="reviews">
+        <blockquote class="rev">
+          <div class="stars" role="img" aria-label="5 з 5">★★★★★</div>
+          <p>Найкращий флет вайт, який я пробувала. Свіжа кава, привітні бариста, затишно працювати з ноутбуком.</p>
+          <footer>Олена</footer>
+        </blockquote>
+        <blockquote class="rev">
+          <div class="stars" role="img" aria-label="5 з 5">★★★★★</div>
+          <p>Заходжу щоранку по капучіно. Круасан із мигдальним кремом — окрема причина прийти.</p>
+          <footer>Максим</footer>
+        </blockquote>
+        <blockquote class="rev">
+          <div class="stars" role="img" aria-label="5 з 5">★★★★★</div>
+          <p>Брали чізкейк і фільтр. Тихо, чисто, можна з собакою. Обов’язково повернемось.</p>
+          <footer>Ірина</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section id="kontakty">
+      <h2>Де нас знайти</h2>
+      <address>
+        вул. Центральна, 12<br>
+        <a href="tel:+380000000000">+38 000 000 00 00</a><br>
+        <a href="mailto:hello@krema.example">hello@krema.example</a>
+      </address>
+    </section>
+  </main>
+
+  <footer>© 2026 Крема. Усі права захищено.</footer>
+</div>
+
+<script>
+var MENU = {
+  "Кава": [
+    ["Еспресо","Класичний подвійний шот",55],
+    ["Американо","Еспресо з гарячою водою",60],
+    ["Капучино","Еспресо, молоко, щільна піна",75],
+    ["Флет вайт","Подвійний шот і оксамитове молоко",85],
+    ["Фільтр","Зерно місяця, ручне заварювання",90]
+  ],
+  "Не кава": [
+    ["Какао","Густе, на справжньому шоколаді",80],
+    ["Чай","Чорний, зелений або трав’яний",65],
+    ["Лимонад","Домашній, сезонний",85]
+  ],
+  "Десерти": [
+    ["Круасан","З маслом або мигдальним кремом",70],
+    ["Чізкейк","Нью-йоркський, із ягідним соусом",110],
+    ["Брауні","Шоколадний, з горіхами",75]
+  ]
+};
+var HOURS = [["Понеділок",8,20],["Вівторок",8,20],["Середа",8,20],["Четвер",8,20],["П’ятниця",8,20],["Субота",9,21],["Неділя",9,21]];
+
+var tabs = document.querySelector(".tabs"), list = document.getElementById("menuList");
+function show(cat){
+  Array.prototype.forEach.call(tabs.children, function(b){ b.setAttribute("aria-selected", b.textContent===cat ? "true":"false"); });
+  list.innerHTML = MENU[cat].map(function(i){
+    return '<li><span class="n">'+i[0]+'</span><span class="lead"></span><span class="p">'+i[2]+' ₴</span><span class="d">'+i[1]+'</span></li>';
+  }).join("");
+}
+Object.keys(MENU).forEach(function(cat,idx){
+  var b = document.createElement("button");
+  b.type="button"; b.setAttribute("role","tab"); b.textContent=cat;
+  b.addEventListener("click", function(){ show(cat); });
+  tabs.appendChild(b);
+});
+show(Object.keys(MENU)[0]);
+
+var now = new Date(), di = (now.getDay()+6)%7, h = HOURS[di], hr = now.getHours()+now.getMinutes()/60;
+document.getElementById("hours").innerHTML = HOURS.map(function(r,i){
+  return '<tr'+(i===di?' class="today"':'')+'><td>'+r[0]+'</td><td>'+r[1]+':00–'+r[2]+':00</td></tr>';
+}).join("");
+var st = document.getElementById("status"), tx = document.getElementById("statusText");
+if(hr>=h[1] && hr<h[2]){ st.classList.add("open"); tx.textContent = "Зараз відчинено до "+h[2]+":00"; }
+else { var nx = hr<h[1] ? HOURS[di] : HOURS[(di+1)%7]; tx.textContent = "Зараз зачинено. Відчиняємось о "+nx[1]+":00"; }
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  function rain(n){
+    for(var i=0;i<n;i++){
+      var b=document.createElement("i"); b.className="bean";
+      b.style.cssText="left:"+(Math.random()*100)+"vw;--s:"+(.6+Math.random()*.9)+";--r:"+(Math.random()*720-360)+"deg;animation-duration:"+(2.6+Math.random()*2.4)+"s;animation-delay:"+(Math.random()*1.4)+"s";
+      b.addEventListener("animationend",function(){this.remove()});
+      document.body.appendChild(b);
+    }
+  }
+  rain(26);
+  document.querySelector(".hero h1").addEventListener("click",function(){rain(26)});
+})();
+</script>
+</body>
+</html>
